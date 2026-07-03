@@ -1,10 +1,10 @@
 # Current State
 
 - Date: 2026-07-03
-- Phase: 1 — requirements and scope definition
-- Status: G1 scope approved; baseline capability specifications in progress
+- Phase: 3 — capability planning
+- Status: G2 baseline specifications passed; capability-plan sign-off pending
 - Stack: Node.js 22+, strict TypeScript, Vitest, ESLint, PostgreSQL
-- Next: author and validate baseline OpenSpec capability specifications
+- Next: obtain customer sign-off on `docs/mvp-capability-plan.md` (checkpoint 2 / G3)
 
 ## Notes
 
@@ -13,3 +13,5 @@
   not write its global configuration inside the sandbox.
 - Channel ingestion uses a dedicated MTProto service account; Bot API handles
   user interaction and notifications.
+- G2 evidence: `npx openspec validate --all --strict` passed all six baseline
+  specifications; `node scripts/check-traceability.mjs` reported zero failures.

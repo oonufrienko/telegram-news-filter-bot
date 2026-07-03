@@ -73,8 +73,9 @@ same subscription, including after a restart.
 
 ### Remove subscriptions and user data
 
-The user can remove one subscription with `/remove`, which also deletes its
-delivery identifiers. The `/delete_data` command permanently deletes all data
+The user can inspect subscriptions with `/list`, start another with `/add`, and
+remove one subscription with `/remove`, which also deletes its delivery
+identifiers. The `/delete_data` command permanently deletes all data
 belonging to that user after confirmation. If Telegram reports that the user
 blocked the bot, the service performs the same complete deletion automatically.
 Delivery identifiers otherwise remain for the full lifetime of their

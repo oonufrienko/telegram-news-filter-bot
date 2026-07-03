@@ -55,6 +55,8 @@ must not be renumbered.
 | FR-24 | MVP | Data deletion | The system shall provide an English `/delete_data` command that, after explicit confirmation, permanently deletes the user's subscriptions, rules, delivery identifiers, and user record. |
 | FR-25 | MVP | Automatic deletion | When Telegram reports through a private-chat `my_chat_member` update that a user blocked the bot, the system shall permanently delete that user's subscriptions, rules, delivery identifiers, and user record. |
 | FR-26 | MVP | Retention | The system shall retain subscription configuration and delivery identifiers without a time-based expiry until they are deleted under FR-23, FR-24, or FR-25. |
+| FR-27 | MVP | Subscription lifecycle | The system shall provide an English `/list` command that lists only the requesting user's active and inactive subscriptions with stable choices for removal. |
+| FR-28 | MVP | Subscription lifecycle | The system shall provide an English `/add` command that begins a new channel-and-terms setup without modifying existing subscriptions. |
 
 No Future functional requirement is approved. Candidate features mentioned in
 the brief require new appended IDs if accepted; existing IDs must not be reused.

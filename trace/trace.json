@@ -27,6 +27,8 @@
     "FR-24": "MVP",
     "FR-25": "MVP",
     "FR-26": "MVP",
+    "FR-27": "MVP",
+    "FR-28": "MVP",
     "NFR-1": "MVP",
     "NFR-2": "MVP",
     "NFR-3": "MVP",
@@ -64,297 +66,269 @@
   "links": [
     {
       "id": "FR-1",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/bot-interaction/spec.md",
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-2",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/bot-interaction/spec.md",
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-3",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/bot-interaction/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-4",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/bot-interaction/spec.md",
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-5",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/bot-interaction/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-6",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/bot-interaction/spec.md",
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-7",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/bot-interaction/spec.md",
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-8",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-9",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-10",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/bot-interaction/spec.md",
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-11",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/channel-ingestion-delivery/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-12",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/deterministic-matching/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-13",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/deterministic-matching/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-14",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/channel-ingestion-delivery/spec.md",
+        "openspec/specs/deterministic-matching/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-15",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/deterministic-matching/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-16",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/deterministic-matching/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-17",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/deterministic-matching/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-18",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/deterministic-matching/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-19",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/channel-ingestion-delivery/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-20",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/channel-ingestion-delivery/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-21",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/channel-ingestion-delivery/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-22",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/channel-ingestion-delivery/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-23",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/data-lifecycle/spec.md",
+        "openspec/specs/operations/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-24",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/data-lifecycle/spec.md",
+        "openspec/specs/operations/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-25",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/data-lifecycle/spec.md",
+        "openspec/specs/operations/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-26",
-      "specs": [],
-      "planned": null,
+      "specs": [
+        "openspec/specs/data-lifecycle/spec.md"
+      ],
+      "planned": true,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-27",
+      "specs": [
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-28",
+      "specs": [
+        "openspec/specs/subscription-setup/spec.md"
+      ],
+      "planned": true,
       "tests": [],
       "recordings": []
     }
   ],
   "failures": [],
   "warnings": [
-    {
-      "check": "spec-mention",
-      "msg": "FR-1 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-2 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-3 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-4 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-5 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-6 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-7 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-8 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-9 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-10 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-11 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-12 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-13 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-14 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-15 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-16 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-17 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-18 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-19 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-20 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-21 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-22 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-23 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-24 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-25 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-26 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "plan-ownership",
-      "msg": "docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)"
-    },
     {
       "check": "test-trace",
       "msg": "FR-1 has no test annotated \"@trace FR-1\""
@@ -460,6 +434,14 @@
       "msg": "FR-26 has no test annotated \"@trace FR-26\""
     },
     {
+      "check": "test-trace",
+      "msg": "FR-27 has no test annotated \"@trace FR-27\""
+    },
+    {
+      "check": "test-trace",
+      "msg": "FR-28 has no test annotated \"@trace FR-28\""
+    },
+    {
       "check": "recording-evidence",
       "msg": "FR-1 is not referenced by any recording manifest under docs/qa/"
     },
@@ -562,6 +544,14 @@
     {
       "check": "recording-evidence",
       "msg": "FR-26 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-27 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-28 is not referenced by any recording manifest under docs/qa/"
     }
   ]
 }
