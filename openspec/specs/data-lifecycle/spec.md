@@ -213,22 +213,22 @@ The system SHALL retain each active subscription, its rules, and its delivery id
 - **THEN** retention ends for all data owned by that user
 - **AND** data owned by other users remains retained
 
-### Requirement: Make live deletion immediate and backup recovery deletion-safe
+### Requirement: Make live deletion immediate
 
-A committed deletion under FR-23, FR-24, or FR-25 SHALL make the covered data immediately unavailable from live application storage. Encrypted production backups MAY retain pre-deletion bytes only within the separately governed NFR-18 retention window of no more than seven days; they SHALL NOT be queried as live application data. Production restore SHALL complete the deletion-journal reconciliation defined by the operations capability before accepting user, ingestion, or delivery traffic, so restoring an older backup cannot resurrect data deleted under FR-24 or FR-25.
+A committed deletion under FR-23, FR-24, or FR-25 SHALL make the covered data immediately unavailable from live SQLite application storage. Manual snapshots are outside normal application paths and remain an operator responsibility. Automated backup retention and deletion-safe restore are deferred to Future NFR-18 and are not MVP release requirements.
 
-#### Scenario: Complete live deletion while an encrypted backup remains
+#### Scenario: Complete live deletion while a manual snapshot may exist
 
-- **GIVEN** an encrypted backup created before a complete user deletion remains inside its retention window
+- **GIVEN** an operator may hold a manual snapshot created before complete user deletion
 - **WHEN** deletion under FR-24 or FR-25 commits
 - **THEN** the covered data is immediately absent from live application storage
-- **AND** the backup remains inaccessible to normal application paths and expires no later than seven days under the operations retention policy
+- **AND** the snapshot is not accessible through normal application paths
 
-#### Scenario: Prevent resurrection during restore
+#### Future Scenario: Prevent resurrection during automated restore
 
-- **GIVEN** a production backup contains data deleted later under FR-24 or FR-25
+- **GIVEN** a future automated backup contains data deleted later under FR-24 or FR-25
 - **WHEN** operators restore that backup
-- **THEN** deletion-journal reconciliation removes the restored deleted data before the service accepts any traffic
+- **THEN** Future NFR-18 deletion-journal reconciliation removes the restored deleted data before the service accepts any traffic
 - **AND** the restored service exposes and delivers none of that deleted data, as verified by the operations capability
 
 ### Requirement: Localize lifecycle interactions and protect diagnostics
@@ -268,4 +268,4 @@ The lifecycle implementation SHALL compile under strict TypeScript and pass auto
 
 ## Explicit Exclusions
 
-Automatic deletion after a user merely clears or deletes private-chat history is intentionally unsupported because Telegram does not notify bots of that action. Automatic deletion from group or channel membership changes, time-based expiry of active subscription configuration or delivery identifiers, recovery of permanently deleted application data through bot commands, and a browser-based data-management UI are outside MVP scope. Production backup retention and restore operations remain governed separately by NFR-18 and SHALL NOT make backup contents application-accessible after live-data deletion.
+Automatic deletion after a user merely clears or deletes private-chat history is intentionally unsupported because Telegram does not notify bots of that action. Automatic deletion from group or channel membership changes, time-based expiry of active subscription configuration or delivery identifiers, recovery of permanently deleted application data through bot commands, and a browser-based data-management UI are outside MVP scope. Automated backup retention and deletion-safe restore are Future work under NFR-18; a manual snapshot must never be application-accessible as live data.

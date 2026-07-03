@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This capability defines the production evidence required to operate and recover the Telegram news-filter service. It owns monthly availability, protected health monitoring and alerting, encrypted PostgreSQL backup and restore, deletion-safe recovery, and verification of the approved runtime constraints. These controls do not add historical ingestion, edited-post processing, or AI-based behavior.
+This capability defines the production evidence required to operate the Telegram news-filter service. It owns monthly availability, protected health monitoring and alerting, SQLite runtime safety, and verification of the approved runtime constraints. Automated off-server backup, retention, restore rehearsal, deletion-safe recovery, and RPO/RTO guarantees are Future work under NFR-18.
 
 ## Requirements
 
@@ -23,7 +23,7 @@ Eligible minutes SHALL exclude only documented planned-maintenance intervals and
 
 #### Scenario: Count an internal failure as unavailable
 
-- **GIVEN** ingestion or delivery is unhealthy because of an application, PostgreSQL, deployment, capacity, or operator-controlled infrastructure failure
+- **GIVEN** ingestion or delivery is unhealthy because of an application, SQLite, deployment, capacity, or operator-controlled infrastructure failure
 - **WHEN** the affected minute is classified for the monthly report
 - **THEN** that minute remains in the eligible denominator
 - **AND** it is counted as unavailable
@@ -88,34 +88,37 @@ The production deployment SHALL expose a non-public or access-controlled health 
 - **THEN** it reports ingestion healthy, delivery unhealthy, and overall unhealthy
 - **AND** the delivery alert timer advances while the ingestion alert timer does not
 
-### Requirement: Back up production PostgreSQL securely each day
+### Requirement: Document the interim manual SQLite snapshot procedure
 
-Production PostgreSQL data SHALL be backed up at least once in every rolling 24-hour period, each backup SHALL be encrypted at rest and in transit, and recoverable backups SHALL be retained for seven days (NFR-18). Backup access SHALL be limited to the running backup/restore process and authorized operators. Monitoring SHALL treat a missed backup window, encryption failure, integrity-check failure, or retention-policy failure as an operational failure requiring operator action.
+The MVP SHALL document how an authorized operator can create a consistent manual SQLite snapshot using SQLite's online backup mechanism or `VACUUM INTO`, copy it to operator-selected protected storage, and validate that the snapshot opens successfully. The procedure SHALL state that scheduling, off-server storage, encryption, retention automation, restore rehearsal, and RPO/RTO guarantees are not provided by the MVP (Future NFR-18). It SHALL warn that without an off-server copy, loss of the VPS persistent disk loses service data and the deployment is not fully production-safe.
 
-#### Scenario: Complete a daily encrypted backup
+#### Scenario: Take an optional manual consistent snapshot
 
-- **GIVEN** the production PostgreSQL database is operating
-- **WHEN** the backup schedule runs within the 24-hour window
-- **THEN** it produces an encrypted backup and records its UTC completion time, database recovery position, integrity result, and storage identifier
-- **AND** plaintext database content and encryption keys are not written to application logs
+- **GIVEN** the single application container and SQLite database are operating
+- **WHEN** an authorized operator follows the documented manual snapshot procedure
+- **THEN** SQLite creates a consistent snapshot without copying a live database file together with mismatched WAL state
+- **AND** the operator can validate the snapshot without application logs exposing its content
 
-#### Scenario: Retain seven days of recoverable backups
+#### Scenario: State the missing production guarantee
 
-- **GIVEN** successful daily backups exist
-- **WHEN** retention processing runs
-- **THEN** every backup within the most recent seven-day retention window remains available and integrity-verifiable
-- **AND** backups older than the approved retention window are securely expired according to the storage policy
+- **GIVEN** automated off-server backup and restore controls have not been implemented
+- **WHEN** the operator reads the deployment or snapshot runbook
+- **THEN** it identifies NFR-18 as Future and makes no backup, retention, RPO, or RTO claim
+- **AND** it warns that a local-only snapshot does not protect against VPS disk loss
 
-#### Scenario: Detect a missed or unusable backup
+#### Scenario: Keep snapshot policy operator-owned
 
-- **GIVEN** no successful integrity-verifiable encrypted backup completes within 24 hours, or the newest backup fails its integrity check
-- **WHEN** backup monitoring evaluates the production schedule
-- **THEN** it records the backup control as unhealthy
-- **AND** it alerts an operator with the failed control and last successful backup time without exposing backup content or keys
+- **GIVEN** the MVP includes no automated snapshot schedule or remote destination
+- **WHEN** a manual snapshot is created
+- **THEN** destination protection, transfer, retention, and deletion remain explicit operator responsibilities
+- **AND** the application does not report Future NFR-18 as proven
 
-### Requirement: Prove restore within RPO and RTO
+### Requirement: Keep automated restore and RPO/RTO proof deferred (Future)
 
-The production restore procedure SHALL recover PostgreSQL to a consistent usable state with a recovery point objective of no more than 24 hours and a recovery time objective of no more than four hours (NFR-18). Before production launch and after any material backup or restore change, an isolated restore rehearsal SHALL prove schema validity, subscription readability, durable delivery deduplication, and service startup. Retained evidence SHALL identify the selected backup/recovery position, restore start and completion timestamps, achieved data-loss window, validation results, and operator outcome.
+Future implementations SHALL provide automated restore rehearsal and explicit
+RPO/RTO guarantees as defined by Future NFR-18. All scenarios in this section
+are deferred and are not MVP release requirements; the MVP SHALL NOT claim
+those guarantees from a manual snapshot.
 
 #### Scenario: Restore within objectives
 
@@ -140,9 +143,9 @@ The production restore procedure SHALL recover PostgreSQL to a consistent usable
 - **THEN** those identifiers remain associated with the correct subscription
 - **AND** restart-safe deduplication can prevent repeat delivery of those restored completed posts
 
-### Requirement: Prevent restore from resurrecting deleted lifecycle data
+### Requirement: Prevent restore from resurrecting deleted lifecycle data (Future)
 
-As an operational recovery control, every single-subscription deletion performed under FR-23 SHALL produce an opaque subscription tombstone, and every complete user deletion performed under FR-24 or FR-25 SHALL produce an opaque user tombstone. This requirement cross-references those lifecycle behaviors without redefining their command, confirmation, ownership, or cascade semantics.
+As a Future NFR-18 recovery control, every single-subscription deletion performed under FR-23 SHALL produce an opaque subscription tombstone, and every complete user deletion performed under FR-24 or FR-25 SHALL produce an opaque user tombstone. This Future requirement and all scenarios in this section cross-reference those lifecycle behaviors without redefining their MVP command, confirmation, ownership, or cascade semantics; they are not MVP release requirements.
 
 Each tombstone SHALL be appended to a durable deletion journal protected independently from database rollback before the corresponding live deletion is allowed to commit. An implementation MAY use a transactional outbox only if deletion success cannot be committed or acknowledged until that outbox record has been durably replicated to the independent journal. If journal append or independent replication fails, the live deletion SHALL abort without partial deletion. A tombstone SHALL become applicable only to its correlated committed deletion; an aborted deletion SHALL NOT create an applicable restore cutoff.
 
@@ -224,7 +227,7 @@ Every production restore SHALL reconcile the restored database against all appli
 
 ### Requirement: Enforce the approved service stack
 
-The MVP SHALL run on Node.js 22 or newer and SHALL use strict TypeScript, Vitest, ESLint, and PostgreSQL (TC-1). The Telegram bot chat interface SHALL use grammY with Telegram's Bot API (TC-2). Release evidence SHALL record the runtime version and show successful strict compilation, lint, unit/integration tests, and production build; substituting a browser UI or a different bot-interface framework is outside MVP scope.
+The MVP SHALL run on Node.js 22 or newer and SHALL use strict TypeScript, Vitest, ESLint, Drizzle ORM, and SQLite through `better-sqlite3` (TC-1). It SHALL use one application process/writer and a SQLite file on a persistent Docker disk, enable WAL, foreign keys, and a bounded busy timeout, and SHALL NOT run horizontal replicas (TC-3). The Telegram bot chat interface SHALL use grammY with Telegram's Bot API (TC-2). Release evidence SHALL record the runtime version and show successful strict compilation, lint, unit/integration tests, and production build; substituting a browser UI or a different bot-interface framework is outside MVP scope.
 
 #### Scenario: Verify the release toolchain
 
@@ -232,7 +235,7 @@ The MVP SHALL run on Node.js 22 or newer and SHALL use strict TypeScript, Vitest
 - **WHEN** the release gate runs in the declared production toolchain
 - **THEN** the recorded Node.js major version is 22 or newer
 - **AND** strict TypeScript compilation, ESLint, Vitest unit/integration tests, and the production build pass
-- **AND** PostgreSQL integration tests pass against the supported database version
+- **AND** SQLite integration tests verify migrations, WAL, foreign keys, busy timeout, and persistence across process restart
 
 #### Scenario: Verify the bot interface adapter
 
@@ -287,4 +290,4 @@ Operational and release evidence SHALL prove that a subscription processes only 
 
 ## Explicit Exclusions
 
-The MVP does not provide a public health dashboard, historical channel backfill, edited-post re-evaluation, browser UI, AI-assisted matching, embeddings, or semantic classification. Telegram platform outages and pre-approved planned maintenance are availability-calculation exclusions only when the required evidence exists; they do not waive health monitoring, incident records, backup controls, or restore proof.
+The MVP does not provide a public health dashboard, historical channel backfill, edited-post re-evaluation, browser UI, AI-assisted matching, embeddings, semantic classification, automated off-server backup, retention automation, restore rehearsal, or RPO/RTO guarantees. Telegram platform outages and pre-approved planned maintenance are availability-calculation exclusions only when the required evidence exists; they do not waive MVP health monitoring or incident records.

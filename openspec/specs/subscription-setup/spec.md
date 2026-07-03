@@ -228,7 +228,7 @@ it SHALL not suggest changing an otherwise valid channel.
 
 #### Scenario: Recover active subscriptions after restart
 
-- **GIVEN** an active subscription was committed to PostgreSQL
+- **GIVEN** an active subscription was committed to SQLite
 - **WHEN** the service restarts
 - **THEN** the persisted subscription resumes without the user recreating it (NFR-10)
 
@@ -352,7 +352,7 @@ Bot tokens, MTProto API credentials and session data, and database credentials S
 #### Scenario: Load service credentials from secret configuration
 
 - **GIVEN** the service starts with operator-supplied secret configuration
-- **WHEN** it initializes Bot API, MTProto, and PostgreSQL clients
+- **WHEN** it initializes Bot API, MTProto, and SQLite clients
 - **THEN** it obtains their credentials from secret configuration rather than source-controlled values
 - **AND** it does not emit those values in startup or error logs
 

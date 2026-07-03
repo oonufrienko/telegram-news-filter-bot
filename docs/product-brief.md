@@ -89,6 +89,13 @@ activation, deterministic case-insensitive and word-form-aware matching,
 localized interaction, delivery, durable lifetime deduplication, subscription
 removal, and complete user-data deletion.
 
+The MVP runs as one Docker container/process with one SQLite database stored on
+a persistent server disk. SQLite uses WAL, foreign-key enforcement, and a
+bounded busy timeout; horizontal replicas are not supported. Automated
+off-server backups and RPO/RTO guarantees are deferred. A manual consistent
+snapshot procedure will be documented, but without an off-server copy the
+deployment is not fully production-safe against VPS disk loss.
+
 The recommended access mode is a dedicated read-only MTProto service account,
 because Bot API alone cannot monitor an arbitrary public channel merely from a
 user-supplied link. If the customer selects Bot API-only mode, the MVP is instead

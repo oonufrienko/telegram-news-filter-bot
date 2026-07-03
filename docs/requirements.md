@@ -86,7 +86,7 @@ Numeric values below are approved MVP targets.
 | NFR-15 | MVP | local-verifiable | Maintainability | TypeScript shall compile in strict mode and automated unit/integration tests, linting, and coverage/traceability gates shall pass before release. |
 | NFR-16 | MVP | local-verifiable | AI prohibition | The runtime dependency/configuration audit shall find no AI model SDK, embedding API, or AI inference endpoint in the ingestion or matching path. |
 | NFR-17 | MVP | deploy-gated | Operations | The production deployment shall expose a non-public or access-controlled health signal and alert an operator when ingestion or delivery remains unhealthy for 5 minutes. |
-| NFR-18 | MVP | deploy-gated | Backup and recovery | Production PostgreSQL data shall have a daily encrypted backup retained for 7 days, with a proven restore procedure, a 24-hour recovery point objective, and a 4-hour recovery time objective. |
+| NFR-18 | Future | deploy-gated | Backup and recovery | Automated encrypted off-server SQLite backups, retention, restore rehearsals, and explicit RPO/RTO guarantees are deferred. Until implemented, operators may take documented manual consistent snapshots, and the service is not fully production-safe against loss of the VPS persistent disk. |
 
 ## Constraints
 
@@ -94,9 +94,9 @@ Numeric values below are approved MVP targets.
 
 | ID | Phase | Description |
 |---|---|---|
-| TC-1 | MVP | The service stack is Node.js 22+, strict TypeScript, Vitest, ESLint, and PostgreSQL. |
+| TC-1 | MVP | The service stack is Node.js 22+, strict TypeScript, Vitest, ESLint, Drizzle ORM, and SQLite through `better-sqlite3`. |
 | TC-2 | MVP | The bot chat interface uses grammY and Telegram's Bot API. |
-| TC-3 | MVP | PostgreSQL stores subscriptions and durable delivery deduplication state. |
+| TC-3 | MVP | One SQLite database on a persistent Docker disk stores subscriptions and durable delivery deduplication state; WAL, foreign keys, and a bounded busy timeout are enabled, and only one application process/writer and no horizontal replicas are supported. |
 | TC-4 | MVP | Matching is deterministic and rule-based; AI tools and external AI services are out of scope for the product implementation. |
 | TC-5 | MVP | Channel ingestion uses one dedicated MTProto service account for arbitrary readable public channels; Bot API is used for user interaction and notification delivery. |
 | TC-6 | MVP | If MTProto is approved, it uses one dedicated least-privilege service account and operator-supplied `api_id`, `api_hash`, and protected session data; end users never provide Telegram account credentials. |
@@ -155,13 +155,19 @@ Numeric values below are approved MVP targets.
     subscription, runs `/delete_data`, or blocks the bot. Do not persist channel
     content beyond what is required for delivery/retry.
 11. **RESOLVED — deployment:** The MVP uses one production environment, one bot
-    identity, PostgreSQL, and one long-running service. Hosting provider and
-    region remain operator deployment choices.
-12. **NOTE — password/session/link-expiry NFRs:** End users authenticate through
+    identity, one SQLite database on a persistent Docker disk, and one
+    long-running service/container. Horizontal replicas are unsupported.
+    Hosting provider and region remain operator deployment choices.
+12. **RESOLVED — backup boundary:** Automated encrypted off-server backups,
+    retention automation, restore rehearsals, and RPO/RTO guarantees are Future
+    work under NFR-18. The MVP documents only a manual consistent SQLite
+    snapshot procedure. Without an off-server backup, loss of the VPS disk
+    loses service data and the deployment is not fully production-safe.
+13. **NOTE — password/session/link-expiry NFRs:** End users authenticate through
     Telegram updates, so password rules, browser sessions, and emailed link
     expiry do not apply. MTProto service-session protection does apply if that
     adapter is selected.
-13. **RESOLVED — product limits:** MVP limits are 20 active subscriptions per
+14. **RESOLVED — product limits:** MVP limits are 20 active subscriptions per
     user, 20 distinct terms per subscription, and 100 Unicode characters per
     term.
 

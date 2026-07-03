@@ -294,7 +294,7 @@ classifies a post as failing the threshold defined by FR-14 (FR-20).
 ### Requirement: Durable per-subscription deduplication
 
 The system SHALL deliver a given channel post at most once per subscription,
-including after repeated MTProto updates and process restarts (FR-21). PostgreSQL
+including after repeated MTProto updates and process restarts (FR-21). SQLite
 SHALL durably identify a delivery by subscription and source post, and completed
 delivery identifiers SHALL remain effective for the subscription's full
 lifetime (NFR-10, TC-3). A post delivered under one subscription SHALL NOT
@@ -317,7 +317,7 @@ only then commit deletion.
 - **GIVEN** a notification for a channel post completed for a subscription
 - **AND** the service process restarts
 - **WHEN** the same post is observed again after persisted subscriptions resume
-- **THEN** the system reads the completed delivery identifier from PostgreSQL
+- **THEN** the system reads the completed delivery identifier from SQLite
 - **AND** it does not submit another notification for that subscription
 
 #### Scenario: Concurrent duplicate updates produce one notification

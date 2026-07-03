@@ -22,7 +22,7 @@ frontend: ""
 
 - **Language / runtime:** strict TypeScript 6.0 compiled as NodeNext modules for Node.js 22+
   (`package.json:5-7`, `package.json:34`, `tsconfig.json:2-11`).
-- **Runtime frameworks:** none installed yet. grammY, PostgreSQL, and an optional MTProto client are
+- **Runtime frameworks:** none installed yet. grammY, Drizzle/SQLite, and an optional MTProto client are
   accepted target choices, not current dependencies (`package.json:28-36`,
   `docs/adr/ADR-0001-application-stack.md:14-20`).
 - **Build / test / lint:** `npm run build`, `npm run test:run`, and `npm run lint`; Vitest uses V8
@@ -49,7 +49,7 @@ C4Container
     Rel(automation, qa, "Invokes selected deterministic checks")
 ```
 
-The Telegram Bot API, MTProto, PostgreSQL, and end users are deliberately absent from this current
+The Telegram Bot API, MTProto, SQLite, and end users are deliberately absent from this current
 container view because no application adapter or datastore exists in `src/` yet (`src/index.ts:1`).
 
 ## Module inventory
@@ -76,7 +76,7 @@ No runtime domain modules or layers have been implemented. The authored context 
 - **IDs:** no application entity-ID convention exists. Requirement IDs are stable and parsed into the
   trace graph by deterministic tooling (`docs/requirements.md:1-4`,
   `scripts/check-traceability.mjs:63-85`).
-- **Persistence / DB access:** no driver, repository, schema, or access layer exists. PostgreSQL is
+- **Persistence / DB access:** no driver, repository, schema, or access layer exists. SQLite is
   accepted, while the persistence library remains deferred (`docs/adr/ADR-0001-application-stack.md:16-20`).
 - **Migrations:** no migration tool or naming convention exists; `migration_tool` remains explicitly
   unknown (`package.json:28-36`).
@@ -97,7 +97,7 @@ No runtime domain modules or layers have been implemented. The authored context 
 
 | Store | Engine | Accessed via | Notes |
 |---|---|---|---|
-| None implemented | — | — | PostgreSQL is the accepted target, but there is no current dependency, schema, migration, or access code (`docs/adr/ADR-0001-application-stack.md:16-20`). |
+| None implemented | — | — | Drizzle with `better-sqlite3` is the accepted target, but there is no current dependency, schema, migration, or access code (`docs/adr/ADR-0001-application-stack.md`). |
 
 ## Frontend / UI foundation
 
@@ -121,7 +121,7 @@ No runtime domain modules or layers have been implemented. The authored context 
 
 - Matching must stay deterministic and rule-based; AI models and external AI APIs are prohibited in
   the product runtime (`docs/requirements.md:32-40`, `docs/adr/ADR-0001-application-stack.md:22-23`).
-- The repository is at capability-planning stage: the approved Telegram, PostgreSQL, localization,
+- The repository is at capability-delivery stage: the approved Telegram, SQLite, localization,
   matching, retry, and lifecycle architecture is not implemented in `src/` (`docs/current-state.md:3-7`,
   `src/index.ts:1`).
 - There is no runtime start command, composition root, configuration loader, domain boundary,
@@ -139,7 +139,7 @@ No runtime domain modules or layers have been implemented. The authored context 
 
 - **Aligned:** the implemented toolchain already matches the accepted Node.js 22+, strict TypeScript,
   Vitest, and ESLint choices (`docs/adr/ADR-0001-application-stack.md:14-17`, `package.json:6-13`).
-- **Not yet materialized:** grammY, MTProto ingestion, PostgreSQL persistence, and durable
+- **Not yet materialized:** grammY, MTProto ingestion, SQLite persistence, and durable
   deduplication are target decisions only; none appears in the current runtime source or dependencies
   (`docs/adr/ADR-0001-application-stack.md:16-20`, `package.json:28-36`, `src/index.ts:1`).
 - **Context architecture preserved:** this generated map does not replace
