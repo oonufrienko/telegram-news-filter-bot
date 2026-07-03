@@ -1,6 +1,9 @@
 node_modules/
 coverage/
 dist/
+.env
+.env.*
+!.env.example
 **/raw/
 __pycache__/
 *.py[cod]
