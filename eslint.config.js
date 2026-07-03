@@ -24,4 +24,12 @@ export default tseslint.config(
       },
     },
   },
+  {
+    files: ["tests/**/*.ts", "evals/**/*.ts"],
+    rules: {
+      "@typescript-eslint/no-unnecessary-type-assertion": "off",
+      "@typescript-eslint/require-await": "off",
+      "@typescript-eslint/unbound-method": "off",
+    },
+  },
 );

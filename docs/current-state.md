@@ -1,10 +1,10 @@
 # Current State
 
 - Date: 2026-07-03
-- Phase: 4 — capability delivery
-- Status: G3 capability plan approved; slice 1 starting
+- Phase: 5 — implementation complete; remote smoke pending
+- Status: SQLite/Docker MVP implemented and locally verified
 - Stack: Node.js 22+, strict TypeScript, Vitest, ESLint, Drizzle ORM, SQLite (`better-sqlite3`)
-- Next: implement `add-foundations-and-operations` (slice 1)
+- Next: configure secrets and run Docker build/smoke on the target VPS
 
 ## Notes
 
@@ -21,3 +21,9 @@
 - G2 evidence: `npx openspec validate --all --strict` passed all six baseline
   specifications; `node scripts/check-traceability.mjs` reported zero failures.
 - G3: the customer approved the capability plan and SQLite-in-Docker deployment.
+- Local verification: 89 tests, lint, strict typecheck, build, no-AI audit,
+  coverage ratchet, strict OpenSpec, and dependency audit passed.
+- Docker is not installed in the development environment, so image build,
+  Compose health, real Telegram login, and live channel delivery remain pending
+  on the target VPS. Active OpenSpec changes remain unarchived until that smoke
+  evidence and the unavailable independent reviews are completed.

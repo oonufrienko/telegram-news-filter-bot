@@ -1,0 +1,25 @@
+{
+  "review": "independent-add-deterministic-matching-rereview",
+  "date": "2026-07-03",
+  "clean": true,
+  "checks": {
+    "openspecStrict": "passed",
+    "matchingLint": "passed",
+    "matchingBuild": "passed",
+    "matchingAndNoAiTests": "34 passed across 2 files",
+    "matchingCoverage": "100% lines, statements, functions, and branches",
+    "coverageRatchet": "passed; all matching-only metrics exceed the committed baseline",
+    "noAiCommand": "passed",
+    "mixedScriptRegression": "passed: configured mixed-script `рr` does not match pure-Cyrillic `рр`",
+    "alphanumericBoundaryRegression": "passed: `abc123` tokenizes as `abc`, `123` and matches the equivalent split text",
+    "benchmark": "passed at p95 62.05225 ms over 10,000 subscriptions using a documented equal rotation of one-token, contiguous-phrase, mixed-language, and suffix-v1 term sets",
+    "repositoryWideChecks": "not used as matching evidence during rereview because concurrently authored bot-interaction tests reference source files not yet present"
+  },
+  "resolvedPriorFindings": [
+    "mixed-script-transliteration-false-positive",
+    "alphanumeric-token-boundary-contract",
+    "representative-benchmark-dataset",
+    "coverage-ratchet-baseline"
+  ],
+  "findings": []
+}

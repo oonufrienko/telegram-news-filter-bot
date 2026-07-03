@@ -1,0 +1,9 @@
+DROP TABLE deletion_journal;
+DROP TABLE delivery_retries;
+DROP TABLE deliveries;
+DROP TABLE activation_watermarks;
+DROP TABLE terms;
+DROP TABLE pending_setups;
+DROP TABLE subscriptions;
+DROP TABLE channels;
+DROP TABLE users;

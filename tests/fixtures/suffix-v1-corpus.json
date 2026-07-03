@@ -1,0 +1,12 @@
+[
+  { "token": "планується", "route": "uk:suffix-v1", "key": "uk:suffix-v1:плану", "group": "uk-plan" },
+  { "token": "планує", "route": "uk:suffix-v1", "key": "uk:suffix-v1:плану", "group": "uk-plan" },
+  { "token": "атаки", "route": "exact", "key": "exact:атаки", "group": "exact-ataky" },
+  { "token": "атакуют", "route": "exact", "key": "exact:атакуют", "group": "exact-atakuyut" },
+  { "token": "этажи", "route": "ru:suffix-v1", "key": "ru:suffix-v1:этаж", "group": "ru-floor" },
+  { "token": "attacks", "route": "en:suffix-v1", "key": "en:suffix-v1:attack", "group": "en-attack" },
+  { "token": "attacked", "route": "en:suffix-v1", "key": "en:suffix-v1:attack", "group": "en-attack" },
+  { "token": "is", "route": "en:suffix-v1", "key": "en:suffix-v1:is", "group": "min-length-is" },
+  { "token": "東京", "route": "exact", "key": "exact:東京", "group": "unsupported-tokyo" },
+  { "token": "2026", "route": "exact", "key": "exact:2026", "group": "number-2026" }
+]

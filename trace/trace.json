@@ -68,48 +68,74 @@
       "id": "FR-1",
       "specs": [
         "openspec/specs/bot-interaction/spec.md",
-        "openspec/specs/subscription-setup/spec.md"
+        "openspec/specs/subscription-setup/spec.md",
+        "openspec/changes/add-bot-interaction/specs/bot-interaction/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-2",
       "specs": [
         "openspec/specs/bot-interaction/spec.md",
-        "openspec/specs/subscription-setup/spec.md"
+        "openspec/specs/subscription-setup/spec.md",
+        "openspec/changes/add-bot-interaction/specs/bot-interaction/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-3",
       "specs": [
-        "openspec/specs/bot-interaction/spec.md"
+        "openspec/specs/bot-interaction/spec.md",
+        "openspec/changes/add-bot-interaction/specs/bot-interaction/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts",
+        "evals/cases/bot-actionable-recovery.eval.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-4",
       "specs": [
         "openspec/specs/bot-interaction/spec.md",
-        "openspec/specs/subscription-setup/spec.md"
+        "openspec/specs/subscription-setup/spec.md",
+        "openspec/changes/add-bot-interaction/specs/bot-interaction/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-5",
       "specs": [
-        "openspec/specs/bot-interaction/spec.md"
+        "openspec/specs/bot-interaction/spec.md",
+        "openspec/changes/add-bot-interaction/specs/bot-interaction/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts",
+        "tests/unit/bot-interaction.test.ts",
+        "evals/cases/bot-actionable-recovery.eval.ts"
+      ],
       "recordings": []
     },
     {
@@ -119,7 +145,9 @@
         "openspec/specs/subscription-setup/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -129,7 +157,9 @@
         "openspec/specs/subscription-setup/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -138,7 +168,9 @@
         "openspec/specs/subscription-setup/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -147,7 +179,9 @@
         "openspec/specs/subscription-setup/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -157,116 +191,183 @@
         "openspec/specs/subscription-setup/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-11",
       "specs": [
-        "openspec/specs/channel-ingestion-delivery/spec.md"
+        "openspec/specs/channel-ingestion-delivery/spec.md",
+        "openspec/changes/add-channel-ingestion-and-delivery/specs/channel-ingestion-delivery/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/channel-ingestion-delivery.test.ts",
+        "tests/unit/channel-ingestion-delivery.test.ts",
+        "tests/unit/channel-ingestion-delivery.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-12",
       "specs": [
-        "openspec/specs/deterministic-matching/spec.md"
+        "openspec/specs/deterministic-matching/spec.md",
+        "openspec/changes/add-deterministic-matching/specs/deterministic-matching/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-13",
       "specs": [
-        "openspec/specs/deterministic-matching/spec.md"
+        "openspec/specs/deterministic-matching/spec.md",
+        "openspec/changes/add-deterministic-matching/specs/deterministic-matching/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-14",
       "specs": [
         "openspec/specs/channel-ingestion-delivery/spec.md",
-        "openspec/specs/deterministic-matching/spec.md"
+        "openspec/specs/deterministic-matching/spec.md",
+        "openspec/changes/add-deterministic-matching/specs/deterministic-matching/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "evals/cases/deterministic-match-decision.eval.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-15",
       "specs": [
-        "openspec/specs/deterministic-matching/spec.md"
+        "openspec/specs/deterministic-matching/spec.md",
+        "openspec/changes/add-deterministic-matching/specs/deterministic-matching/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "evals/cases/deterministic-match-decision.eval.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-16",
       "specs": [
-        "openspec/specs/deterministic-matching/spec.md"
+        "openspec/specs/deterministic-matching/spec.md",
+        "openspec/changes/add-deterministic-matching/specs/deterministic-matching/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-17",
       "specs": [
-        "openspec/specs/deterministic-matching/spec.md"
+        "openspec/specs/deterministic-matching/spec.md",
+        "openspec/changes/add-deterministic-matching/specs/deterministic-matching/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/deterministic-matching.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-18",
       "specs": [
-        "openspec/specs/deterministic-matching/spec.md"
+        "openspec/specs/deterministic-matching/spec.md",
+        "openspec/changes/add-foundations-and-operations/specs/operations/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/deterministic-matching.test.ts",
+        "tests/unit/no-ai-audit.test.ts",
+        "tests/unit/no-ai-audit.test.ts",
+        "evals/cases/deterministic-match-decision.eval.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-19",
       "specs": [
-        "openspec/specs/channel-ingestion-delivery/spec.md"
+        "openspec/specs/channel-ingestion-delivery/spec.md",
+        "openspec/changes/add-channel-ingestion-and-delivery/specs/channel-ingestion-delivery/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/unit/channel-ingestion-delivery.test.ts",
+        "tests/unit/channel-ingestion-delivery.test.ts",
+        "tests/unit/channel-ingestion-delivery.test.ts",
+        "tests/unit/channel-ingestion-delivery.test.ts",
+        "evals/cases/exact-post-notification.eval.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-20",
       "specs": [
-        "openspec/specs/channel-ingestion-delivery/spec.md"
+        "openspec/specs/channel-ingestion-delivery/spec.md",
+        "openspec/changes/add-channel-ingestion-and-delivery/specs/channel-ingestion-delivery/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/delivery-workflow.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-21",
       "specs": [
-        "openspec/specs/channel-ingestion-delivery/spec.md"
+        "openspec/specs/channel-ingestion-delivery/spec.md",
+        "openspec/changes/add-channel-ingestion-and-delivery/specs/channel-ingestion-delivery/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/delivery-workflow.test.ts",
+        "tests/integration/delivery-workflow.test.ts",
+        "tests/unit/channel-ingestion-delivery.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-22",
       "specs": [
-        "openspec/specs/channel-ingestion-delivery/spec.md"
+        "openspec/specs/channel-ingestion-delivery/spec.md",
+        "openspec/changes/add-channel-ingestion-and-delivery/specs/channel-ingestion-delivery/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/delivery-workflow.test.ts",
+        "tests/unit/channel-ingestion-delivery.test.ts",
+        "tests/unit/channel-ingestion-delivery.test.ts",
+        "evals/cases/exact-post-notification.eval.ts"
+      ],
       "recordings": []
     },
     {
@@ -276,7 +377,9 @@
         "openspec/specs/operations/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -286,7 +389,10 @@
         "openspec/specs/operations/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts",
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -296,7 +402,9 @@
         "openspec/specs/operations/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -305,7 +413,10 @@
         "openspec/specs/data-lifecycle/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts",
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -314,7 +425,9 @@
         "openspec/specs/subscription-setup/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -323,124 +436,14 @@
         "openspec/specs/subscription-setup/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/integration/subscription-lifecycle.test.ts"
+      ],
       "recordings": []
     }
   ],
   "failures": [],
   "warnings": [
-    {
-      "check": "test-trace",
-      "msg": "FR-1 has no test annotated \"@trace FR-1\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-2 has no test annotated \"@trace FR-2\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-3 has no test annotated \"@trace FR-3\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-4 has no test annotated \"@trace FR-4\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-5 has no test annotated \"@trace FR-5\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-6 has no test annotated \"@trace FR-6\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-7 has no test annotated \"@trace FR-7\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-8 has no test annotated \"@trace FR-8\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-9 has no test annotated \"@trace FR-9\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-10 has no test annotated \"@trace FR-10\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-11 has no test annotated \"@trace FR-11\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-12 has no test annotated \"@trace FR-12\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-13 has no test annotated \"@trace FR-13\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-14 has no test annotated \"@trace FR-14\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-15 has no test annotated \"@trace FR-15\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-16 has no test annotated \"@trace FR-16\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-17 has no test annotated \"@trace FR-17\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-18 has no test annotated \"@trace FR-18\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-19 has no test annotated \"@trace FR-19\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-20 has no test annotated \"@trace FR-20\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-21 has no test annotated \"@trace FR-21\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-22 has no test annotated \"@trace FR-22\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-23 has no test annotated \"@trace FR-23\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-24 has no test annotated \"@trace FR-24\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-25 has no test annotated \"@trace FR-25\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-26 has no test annotated \"@trace FR-26\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-27 has no test annotated \"@trace FR-27\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-28 has no test annotated \"@trace FR-28\""
-    },
     {
       "check": "recording-evidence",
       "msg": "FR-1 is not referenced by any recording manifest under docs/qa/"
@@ -552,6 +555,22 @@
     {
       "check": "recording-evidence",
       "msg": "FR-28 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "active-changes",
+      "msg": "active change \"add-bot-interaction\" is not archived"
+    },
+    {
+      "check": "active-changes",
+      "msg": "active change \"add-channel-ingestion-and-delivery\" is not archived"
+    },
+    {
+      "check": "active-changes",
+      "msg": "active change \"add-deterministic-matching\" is not archived"
+    },
+    {
+      "check": "active-changes",
+      "msg": "active change \"add-foundations-and-operations\" is not archived"
     }
   ]
 }
