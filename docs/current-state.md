@@ -1,14 +1,15 @@
 # Current State
 
 - Date: 2026-07-03
-- Phase: 0 — scaffold and delivery loop
-- Status: G0 passed; Phase 1 requirements drafting in progress
+- Phase: 1 — requirements and scope definition
+- Status: G1 scope approved; baseline capability specifications in progress
 - Stack: Node.js 22+, strict TypeScript, Vitest, ESLint, PostgreSQL
-- Next: produce numbered requirements and request scope sign-off
+- Next: author and validate baseline OpenSpec capability specifications
 
 ## Notes
 
 - Existing `AGENTS.md` instructions were preserved.
 - OpenSpec uses the documented repository-local fallback because the CLI could
   not write its global configuration inside the sandbox.
-- The Telegram channel-access adapter remains a Phase 1 scope decision.
+- Channel ingestion uses a dedicated MTProto service account; Bot API handles
+  user interaction and notifications.
