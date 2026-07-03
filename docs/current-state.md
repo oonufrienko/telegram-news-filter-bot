@@ -2,9 +2,9 @@
 
 - Date: 2026-07-03
 - Phase: 0 — scaffold and delivery loop
-- Status: G0 verification in progress
+- Status: G0 passed; Phase 1 requirements drafting in progress
 - Stack: Node.js 22+, strict TypeScript, Vitest, ESLint, PostgreSQL
-- Next: complete G0 checks, then produce numbered requirements for scope sign-off
+- Next: produce numbered requirements and request scope sign-off
 
 ## Notes
 

@@ -12,6 +12,21 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const commands = [
   {
+    name: "lint",
+    command: "npm",
+    args: ["run", "lint"],
+  },
+  {
+    name: "unit-tests",
+    command: "npm",
+    args: ["run", "test:run"],
+  },
+  {
+    name: "build",
+    command: "npm",
+    args: ["run", "build"],
+  },
+  {
     name: "traceability",
     command: "node",
     args: ["scripts/check-traceability.mjs"],
